@@ -1,0 +1,21 @@
+narrative_rank,country,region,anomaly_type,evaluators,clarity_mean,data_fidelity_mean,textual_coherence_mean,interpretive_usefulness_mean,no_improper_causal_inference_mean,overall_mean
+1,Guyana,South America,crescimento mercadologico sem ampliacao participativa,1,5.0,5.0,5.0,5.0,5.0,5.0
+2,United States of America,North America,recuperacao mercadologica acima do padrao regional,1,5.0,5.0,5.0,5.0,5.0,5.0
+3,India,Asia,crescimento mercadologico sem ampliacao participativa,1,5.0,5.0,5.0,5.0,5.0,5.0
+4,Lebanon,Asia,recuperacao mercadologica abaixo do padrao regional,1,5.0,5.0,5.0,5.0,5.0,5.0
+5,Japan,Asia,recuperacao mercadologica abaixo do padrao regional,1,5.0,5.0,5.0,5.0,5.0,5.0
+6,Norway,Europe,participacao acima do esperado com baixa recuperacao de receita,1,5.0,5.0,5.0,5.0,5.0,5.0
+7,Nigeria,Africa,recuperacao mercadologica abaixo do padrao regional,1,5.0,5.0,5.0,5.0,5.0,5.0
+8,South Korea,Asia,desvio moderado em relacao ao padrao regional,1,5.0,5.0,5.0,4.0,5.0,4.8
+9,Samoa,Oceania,desvio moderado em relacao ao padrao regional,1,5.0,5.0,5.0,4.0,5.0,4.8
+10,United Arab Emirates,Asia,recuperacao ampla de mercado e participacao,1,5.0,5.0,5.0,5.0,5.0,5.0
+11,Singapore,Asia,crescimento mercadologico sem ampliacao participativa,1,5.0,5.0,5.0,5.0,5.0,5.0
+12,Suriname,South America,desvio moderado em relacao ao padrao regional,1,5.0,5.0,5.0,4.0,5.0,4.8
+13,Mauritius,Africa,desvio moderado em relacao ao padrao regional,1,5.0,5.0,5.0,4.0,5.0,4.8
+14,Panama,North America,desvio moderado em relacao ao padrao regional,1,5.0,5.0,5.0,4.0,5.0,4.8
+15,Trinidad and Tobago,North America,recuperacao mercadologica abaixo do padrao regional,1,5.0,5.0,5.0,5.0,5.0,5.0
+16,Türkiye,Europe,crescimento mercadologico sem ampliacao participativa,1,5.0,5.0,5.0,5.0,5.0,5.0
+17,Rwanda,Africa,recuperacao ampla de mercado e participacao,1,5.0,5.0,5.0,5.0,5.0,5.0
+18,Australia,Oceania,desvio moderado em relacao ao padrao regional,1,5.0,5.0,5.0,4.0,5.0,4.8
+28,Georgia,Asia,recuperacao mercadologica acima do padrao regional,1,5.0,5.0,5.0,5.0,5.0,5.0
+34,Thailand,Asia,participacao acima do esperado com baixa recuperacao de receita,1,5.0,5.0,5.0,5.0,5.0,5.0
