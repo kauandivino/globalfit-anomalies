@@ -1,65 +1,65 @@
 # globalfit-anomalies
 
-Pipeline reprodutivel para detectar anomalias na recuperacao do mercado fitness global no periodo pos-COVID e gerar narrativas explicativas em linguagem natural a partir de dados tabulares.
+Reproducible pipeline for detecting anomalies in post-COVID global fitness market recovery and generating explanatory natural-language narratives from tabular data.
 
-O projeto foi estruturado como estudo de PLN aplicado a explicacao de dados estruturados: primeiro identifica paises com trajetorias incomuns de recuperacao, depois transforma esses padroes em narrativas controladas, avaliaveis e rastreaveis.
+The project is structured as an applied NLP workflow for explaining structured data. It first identifies countries with unusual recovery trajectories, then converts those patterns into controlled, traceable, and evaluable narratives.
 
-## Pergunta de pesquisa
+## Research Question
 
-Como gerar narrativas explicativas, a partir de dados tabulares globais, para paises que apresentam recuperacao anomala do mercado fitness no pos-COVID, especialmente quando ha divergencia entre crescimento economico do setor e participacao populacional em atividade fisica?
+How can explanatory narratives be generated from global tabular data for countries with anomalous post-COVID fitness market recovery, especially when economic growth in the sector diverges from population participation in fitness activity?
 
-## Hipotese
+## Hypothesis
 
-A recuperacao economica do setor fitness nao necessariamente implica recuperacao proporcional da participacao populacional em atividade fisica. Assim, paises podem apresentar aumento de receita, academias ou penetracao de mercado sem aumento equivalente na adesao fitness da populacao.
+Economic recovery in the fitness sector does not necessarily imply proportional recovery in population participation. Countries may show increases in revenue, gyms, or market penetration without equivalent growth in fitness participation.
 
-Do ponto de vista computacional, a hipotese e que um pipeline combinando deteccao de anomalias, tipologia interpretavel e geracao controlada de linguagem natural pode produzir explicacoes fieis aos dados e uteis para analise socioeconomica e de saude publica.
+From a computational perspective, the project assumes that a pipeline combining anomaly detection, interpretable typology, and controlled Natural Language Generation can produce data-faithful explanations for socioeconomic and public-health-oriented analysis.
 
 ## Dataset
 
-O projeto utiliza o arquivo `data/clean_gym_data.csv`, derivado do dataset **World Gym & Fitness Trends (2000-2026)**, disponibilizado no Kaggle. Segundo a descricao do dataset, os dados reunem contagens de matriculas em academias, taxas de participacao fitness, receita do setor, infraestrutura e indicadores socioeconomicos e de saude para 132 paises entre 2000 e 2026.
+The project uses `data/clean_gym_data.csv`, derived from the **World Gym & Fitness Trends (2000-2026)** dataset available on Kaggle. According to the dataset description, it includes gym memberships, fitness participation rates, sector revenue, infrastructure, socioeconomic indicators, and health indicators for 132 countries between 2000 and 2026.
 
-A base e descrita como uma compilacao aberta, coletada, modelada e padronizada a partir de multiplas fontes, incluindo Health & Fitness Association (HFA), WHO Global Health Observatory, World Bank Open Data, EuropeActive/Deloitte European Fitness Market Reports e datasets de atividade fisica do Our World in Data.
+The dataset is described as an open, compiled, modelled, and standardized source built from multiple references, including Health & Fitness Association (HFA), WHO Global Health Observatory, World Bank Open Data, EuropeActive/Deloitte European Fitness Market Reports, and physical activity datasets from Our World in Data.
 
-Por cautela metodologica, este projeto trata:
+For methodological caution, this project treats:
 
-- `2000-2019` como periodo pre-COVID;
-- `2020-2021` como periodo de impacto imediato;
-- `2022-2025` como recuperacao observada principal;
-- `2026` como extensao da serie/modelagem presente no dataset, usada apenas como analise complementar.
+- `2000-2019` as the pre-COVID period;
+- `2020-2021` as the immediate impact period;
+- `2022-2025` as the main observed recovery period;
+- `2026` as a dataset extension/modelled continuation used only for complementary analysis.
 
-Como a data atual do projeto e 28 de maio de 2026, os registros de 2026 nao devem ser interpretados como dados anuais consolidados, salvo se a fonte original documentar explicitamente essa consolidacao. Mais detalhes estao em [data/README.md](data/README.md).
+Because the project date is May 28, 2026, records for 2026 should not be interpreted as consolidated annual observations unless explicitly documented by the original source. Additional dataset details are available in [data/README.md](data/README.md).
 
-## Pipeline metodologico
+## Methodological Pipeline
 
-O pipeline possui oito etapas:
+The pipeline has eight stages:
 
-1. **Validacao e preparacao dos dados**
-   Verifica colunas obrigatorias, tipos numericos, valores ausentes, duplicidade por pais-ano, cobertura temporal e janelas metodologicas.
+1. **Data validation and preparation**  
+   Checks required columns, numeric types, missing values, country-year duplicates, temporal coverage, and methodological period windows.
 
-2. **Construcao de indicadores derivados**
-   Gera uma tabela por pais com choques e recuperacoes de receita, participacao, academias e `market_health_gap`.
+2. **Derived indicator construction**  
+   Builds a country-level table with shocks, recovery indicators for revenue, participation, gyms, and the `market_health_gap`.
 
-3. **Analise exploratoria**
-   Produz estatisticas globais, regionais, rankings e figuras para compreender tendencias gerais.
+3. **Exploratory analysis**  
+   Produces global and regional summaries, rankings, and exploratory figures.
 
-4. **Deteccao de anomalias**
-   Combina baseline regional, regressao linear, Random Forest e Isolation Forest.
+4. **Anomaly detection**  
+   Combines a regional baseline, linear regression, Random Forest, and Isolation Forest.
 
-5. **Classificacao tipologica**
-   Converte resultados estatisticos em categorias interpretaveis, como crescimento mercadologico sem ampliacao participativa ou recuperacao abaixo do padrao regional.
+5. **Typological classification**  
+   Converts statistical outputs into interpretable categories, such as market growth without participatory expansion or recovery below the regional pattern.
 
-6. **Avaliacao dos modelos**
-   Calcula R2, MAE, RMSE e diagnosticos de residuos para os modelos supervisionados.
+6. **Model evaluation**  
+   Computes R2, MAE, RMSE, and residual diagnostics for supervised expected-behavior models.
 
-7. **Geracao de narrativas**
-   Produz explicacoes em tres granularidades: curta, media e completa.
+7. **Narrative generation**  
+   Produces explanatory texts in three granularities: short, medium, and full.
 
-8. **Avaliacao de NLG**
-   Verifica automaticamente fidelidade aos dados e prepara rubricas manuais para avaliadores humanos.
+8. **NLG evaluation**  
+   Automatically checks data fidelity and prepares manual evaluation rubrics.
 
-## Como reproduzir
+## Reproduction
 
-No PowerShell, a partir da raiz do repositorio:
+From the repository root, using PowerShell:
 
 ```powershell
 py -m venv .venv
@@ -68,102 +68,105 @@ py -m venv .venv
 .\.venv\Scripts\python.exe -m src.pipeline
 ```
 
-O comando final executa todas as etapas e gera os artefatos em `outputs/`.
+The final command runs all stages and writes artifacts to `outputs/`.
 
-## Estrutura de outputs
+## Output Structure
 
-Os principais artefatos ficam em:
+Main artifacts are stored in:
 
-- `outputs/tables/`: tabelas derivadas, rankings, anomalias, tipologias e concordancia entre metodos.
-- `outputs/figures/`: figuras exploratorias e figuras recomendadas para artigo.
-- `outputs/maps/`: mapa interativo complementar.
-- `outputs/narratives/`: narrativas geradas em diferentes granularidades.
-- `outputs/evaluation/`: avaliacao de modelos, avaliacao automatica de narrativas e rubricas manuais.
+- `outputs/tables/`: derived tables, rankings, anomaly scores, typologies, and method-agreement summaries.
+- `outputs/figures/`: exploratory figures.
+- `outputs/maps/`: complementary interactive map.
+- `outputs/narratives/`: generated narratives in multiple granularities.
+- `outputs/evaluation/`: model evaluation, automatic narrative evaluation, and manual evaluation rubrics.
 
-Arquivos centrais:
+Core files:
 
-- `outputs/tables/country_recovery_features.csv`: indicadores derivados por pais.
-- `outputs/tables/combined_anomaly_scores_2025.csv`: anomalias para recuperacao observada principal.
-- `outputs/tables/combined_anomaly_scores_2026.csv`: anomalias usando 2026 como extensao complementar.
-- `outputs/tables/anomaly_typology_2025.csv` e `outputs/tables/anomaly_typology_2026.csv`: tipologia interpretavel.
-- `outputs/tables/method_comparison_2025.csv` e `outputs/tables/method_comparison_2026.csv`: concordancia entre metodos.
-- `outputs/narratives/country_narratives.csv`: narrativas curta, media e completa por pais.
-- `outputs/evaluation/model_performance_metrics.csv`: metricas dos modelos.
-- `outputs/evaluation/automatic_narrative_evaluation.csv`: checagens automaticas das narrativas.
-- `outputs/evaluation/manual_rubric_evaluator_1.csv` e `outputs/evaluation/manual_rubric_evaluator_2.csv`: formularios para avaliacao humana.
+- `outputs/tables/country_recovery_features.csv`: derived country-level indicators.
+- `outputs/tables/combined_anomaly_scores_2025.csv`: anomaly results for the main observed recovery window.
+- `outputs/tables/combined_anomaly_scores_2026.csv`: anomaly results using 2026 as a complementary extension.
+- `outputs/tables/anomaly_typology_2025.csv` and `outputs/tables/anomaly_typology_2026.csv`: interpretable anomaly typologies.
+- `outputs/tables/method_comparison_2025.csv` and `outputs/tables/method_comparison_2026.csv`: method-level anomaly agreement.
+- `outputs/narratives/country_narratives.csv`: short, medium, and full narratives by country.
+- `outputs/evaluation/model_performance_metrics.csv`: supervised model metrics.
+- `outputs/evaluation/automatic_narrative_evaluation.csv`: automatic narrative checks.
+- `outputs/evaluation/manual_rubric_evaluator_1.csv` and `outputs/evaluation/manual_rubric_evaluator_2.csv`: forms for human evaluation.
 
-## Indicador central
+## Central Indicator
 
-O indicador central do projeto e:
+The central derived indicator is:
 
 ```text
 market_health_gap = revenue_recovery_pct - participation_recovery_pct
 ```
 
-Ele mede a divergencia entre recuperacao economica do setor e recuperacao da participacao fitness. Valores altos sugerem que o mercado cresceu mais do que a adesao populacional.
+It measures the divergence between economic recovery in the fitness sector and recovery in fitness participation. Higher values indicate that market revenue grew more strongly than population participation.
 
-## Modelagem de anomalias
+## Anomaly Modeling
 
-A deteccao de anomalias combina quatro abordagens:
+Anomaly detection combines four approaches:
 
-1. **Baseline regional:** compara cada pais com a mediana de sua regiao.
-2. **Regressao linear:** estima valores esperados por pais usando variaveis socioeconomicas, urbanas, sanitarias e regiao; os desvios sao calculados por residuos padronizados com predicao fora-da-amostra via K-fold.
-3. **Random Forest Regressor:** repete a logica de residuos com um modelo nao linear, tambem usando predicao fora-da-amostra.
-4. **Isolation Forest:** identifica outliers multivariados considerando indicadores de recuperacao e variaveis contextuais.
+1. **Regional baseline:** compares each country with the median of its region.
+2. **Linear regression:** estimates expected country values using socioeconomic, urban, health, infrastructure, and regional variables; deviations are computed as standardized residuals with out-of-fold K-fold predictions.
+3. **Random Forest Regressor:** repeats the residual-based logic with a nonlinear model and out-of-fold predictions.
+4. **Isolation Forest:** identifies multivariate outliers using recovery indicators and contextual variables.
 
-As tabelas `outputs/tables/method_comparison_2025.csv` e `outputs/tables/method_comparison_2026.csv` indicam quais paises foram marcados por cada metodo. O campo `anomaly_method_consensus_*` conta quantos metodos identificaram o pais como anomalos; valores iguais ou superiores a 2 sao tratados como consenso metodologico.
+The tables `outputs/tables/method_comparison_2025.csv` and `outputs/tables/method_comparison_2026.csv` indicate which countries were flagged by each method. The field `anomaly_method_consensus_*` counts how many methods identified a country as anomalous; values greater than or equal to 2 are treated as methodological consensus.
 
-## Avaliacao dos modelos
+## Model Evaluation
 
-Os modelos supervisionados sao avaliados em `outputs/evaluation/` por alvo e ano de analise. As saidas incluem:
+Supervised models are evaluated in `outputs/evaluation/` by target and analysis year. Outputs include:
 
-- `model_performance_metrics.csv`: R2, MAE e RMSE por modelo, alvo, ano e protocolo de validacao.
-- `model_residual_diagnostics.csv`: media, dispersao, assimetria e contagem de residuos padronizados extremos.
-- `model_evaluation_summary.md`: resumo em Markdown dos melhores modelos e diagnosticos de residuos.
+- `model_performance_metrics.csv`: R2, MAE, and RMSE by model, target, year, and validation protocol.
+- `model_residual_diagnostics.csv`: residual mean, dispersion, skewness, and counts of extreme standardized residuals.
+- `model_evaluation_summary.md`: Markdown summary of best models and residual diagnostics.
 
-Os alvos avaliados sao recuperacao de receita, recuperacao de participacao e `market_health_gap`.
+The evaluated targets are revenue recovery, participation recovery, and `market_health_gap`.
 
-## Geracao de narrativas
+## Narrative Generation
 
-O arquivo `outputs/narratives/country_narratives.csv` inclui tres versoes de cada explicacao:
+The file `outputs/narratives/country_narratives.csv` includes three versions of each explanation:
 
-- `narrative_short`: duas frases, adequada para tabelas, poster e leitura rapida.
-- `narrative_medium`: paragrafo reduzido com valores centrais e comparacao regional/modelada.
-- `narrative_full`: versao detalhada com contexto socioeconomico e de saude.
+- `narrative_short`: two-sentence explanation for compact reading.
+- `narrative_medium`: reduced paragraph with core values and regional/model-based comparison.
+- `narrative_full`: detailed version with socioeconomic and health context.
 
-A coluna `narrative` e mantida como alias da versao completa para compatibilidade com as avaliacoes automaticas.
+The `narrative` column is kept as an alias of the full version for compatibility with automatic evaluation.
 
-## Avaliacao de NLG
+## NLG Evaluation
 
-A avaliacao das narrativas combina checagens automaticas e rubrica humana:
+Narrative evaluation combines automatic checks and manual rubrics:
 
-- `automatic_narrative_evaluation.csv`: verifica mencao ao pais, tipo de anomalia, valores numericos e ausencia de termos causais fortes.
-- `manual_rubric_evaluator_1.csv` e `manual_rubric_evaluator_2.csv`: formularios para dois avaliadores humanos pontuarem 20 narrativas em escala de 1 a 5.
-- `manual_rubric_aggregate.csv`: medias por criterio quando houver formularios preenchidos.
-- `inter_evaluator_agreement.csv`: concordancia exata, concordancia ate 1 ponto, correlacao de Pearson e diferenca media absoluta entre dois avaliadores.
-- `pilot_rubric_scores.csv`: avaliacao piloto assistida por heuristicas, usada apenas para testar o fluxo e nao como substituta de avaliacao humana.
+- `automatic_narrative_evaluation.csv`: checks country mention, anomaly type mention, numerical values, and absence of strong causal terms.
+- `manual_rubric_evaluator_1.csv` and `manual_rubric_evaluator_2.csv`: forms for two human evaluators to score 20 narratives on a 1-5 scale.
+- `manual_rubric_aggregate.csv`: criterion-level averages when completed forms are available.
+- `inter_evaluator_agreement.csv`: exact agreement, agreement within 1 point, Pearson correlation, and mean absolute difference between two evaluators.
+- `pilot_rubric_scores.csv`: heuristic pilot evaluation used only to test the evaluation flow; it does not replace human evaluation.
 
-As rubricas humanas nao sao sobrescritas pelo pipeline depois de criadas.
+Manual rubric files are not overwritten by the pipeline after they are created.
 
-## Figuras recomendadas
+## Figures
 
-As figuras mais adequadas para o resumo estendido estao em `outputs/figures/`:
+Figures are available in `outputs/figures/` and `paper images/`. The latter contains polished PNG and SVG versions created by `scripts/create_paper_images.py`.
 
-- `paper_revenue_vs_participation_2026.png`: dispersao entre recuperacao de receita e recuperacao de participacao, com paises extremos anotados.
-- `paper_top10_market_health_gap_2026.png`: ranking dos 10 maiores gaps mercado-participacao.
-- `paper_global_landmark_index_2019_2025.png`: comparacao global indexada para 2019, 2021 e 2025.
+Examples:
 
-O mapa `outputs/maps/market_health_gap_map_2026.html` e mantido como visualizacao complementar interativa, mas as figuras acima sao mais apropriadas para o limite de paginas do artigo.
+- `paper images/figure_01_global_recovery_index_2019_2025.png`: global recovery indicators indexed to 2019.
+- `paper images/figure_02_revenue_vs_participation_2025.png`: revenue recovery versus participation recovery by country.
+- `paper images/figure_03_top_market_health_gap_2025.png`: countries with the largest market-health gaps.
+- `paper images/figure_06_narrative_fidelity_checks.png`: automatic narrative-fidelity checks.
 
-## Limitacoes
+The interactive map `outputs/maps/market_health_gap_map_2026.html` is kept as a complementary visualization.
 
-1. O dataset e uma compilacao padronizada de multiplas fontes; este projeto nao reconstruiu a coleta primaria.
-2. O ano de 2026 e tratado como extensao/modelagem da serie, nao como observacao anual consolidada.
-3. As analises identificam associacoes e desvios estatisticos, mas nao estabelecem causalidade.
-4. Os modelos de comportamento esperado apresentaram desempenho limitado para alguns alvos, especialmente receita e `market_health_gap`; portanto, os residuos devem ser interpretados como referencia exploratoria.
-5. Indicadores economicos do mercado fitness nao equivalem automaticamente a melhora em saude publica.
-6. A avaliacao humana das narrativas depende do preenchimento das rubricas por avaliadores; a avaliacao piloto assistida por heuristicas nao substitui avaliacao humana.
+## Limitations
 
-## Uso no artigo
+1. The dataset is a standardized compilation from multiple sources; this project does not reconstruct primary data collection.
+2. The year 2026 is treated as a dataset extension/modelled continuation, not as a consolidated annual observation.
+3. The analyses identify associations and statistical deviations, but do not establish causality.
+4. Expected-behavior models show limited performance for some targets, especially revenue and `market_health_gap`; residuals should therefore be interpreted as exploratory references.
+5. Economic indicators of the fitness market do not automatically imply public-health improvement.
+6. Human evaluation of narratives depends on completed evaluator rubrics; the heuristic pilot evaluation does not replace human assessment.
 
-Para o resumo estendido, o projeto deve ser apresentado como um pipeline de **geracao de narrativas explicativas a partir de dados estruturados**, e nao apenas como uma analise do mercado fitness. A contribuicao principal esta na integracao entre deteccao de anomalias, tipologia interpretavel e geracao controlada de linguagem natural.
+## Project Focus
+
+The project should be understood as a pipeline for **generating explanatory narratives from structured data**. Its main contribution is the integration of anomaly detection, interpretable typology, controlled Natural Language Generation, and narrative-fidelity evaluation.
